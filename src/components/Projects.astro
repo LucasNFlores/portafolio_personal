@@ -7,26 +7,19 @@ import path from "path";
 const projects = [
   {
     title: "SIGHE — Gestión de Hidrantes de Emergencia",                                                                                                              
-    description:                                                                                                                                                            "Sistema web en producción para los Bomberos Voluntarios de Misiones, Argentina, orientado a la " +
-      "gestión y visualización geográfica de hidrantes de emergencia, desarrollado en Silicon I+D+I. " +                                                                    "Bomberos, jefes de cuartel y administradores operan con vistas y permisos diferenciados. " +                                                                   
-      "Mapa interactivo con MapTiler + Leaflet, autenticación Google OAuth via Auth.js, " +
-      "validación de formularios con Valibot y comunicación con API externa mediante Axios " +
-      "con interceptores de sesión. Desplegado en Vercel con entornos separados de producción y testing.",
+    description:
+      "Aplicación web para la gestión y visualización geográfica de hidrantes de emergencia destinada a Bomberos Voluntarios de Misiones. " +
+      "Participé en la implementación de interfaces, formularios, autenticación e integración con mapas para distintos perfiles de usuario.",
     tags: ["Astro", "React", "TypeScript", "Tailwind", "MapTiler", "Leaflet", "Auth.js", "Vercel"],
-    liveUrl: "https://www.sighe.siliconmisiones.com.ar/",
     repoUrl: undefined,
     imagesFolder: "sighe",
   },
   {
     title: "Almacén en Orden",
     description:
-      "Sistema POS multi-tenant para almacenes y pequeños comercios. " +
-      "Cada organización opera de forma aislada con gestión de productos (stock fraccional), " +
-      "turnos de caja, registro de ventas con múltiples medios de pago y reportes analíticos. " +
-      "API REST con Fastify v5 + Drizzle ORM sobre PostgreSQL, autenticación por sesión con Better Auth " +
-      "y sistema de roles en dos niveles: ADMIN / CAJERO por organización y SUPER_ADMIN de plataforma. " +
-      "Seguridad por capas: rate limiting, CSRF, Helmet, CORS y audit log de acciones críticas. " +
-      "Frontend en Next.js 15 (App Router) con shadcn/ui, desplegado en Docker con builds multi-stage.",
+      "Aplicación web para gestionar ventas, stock y caja en pequeños comercios. " +
+      "Desarrollé un sistema multi-organización con productos, turnos, registro de ventas, roles y reportes. " +
+      "La solución incluye una API REST y una interfaz web para administrar operaciones.",
     tags: [
       "Next.js",
       "Fastify",
@@ -43,13 +36,19 @@ const projects = [
     imagesFolder: "almacen_en_orden",
   },
   {
+    title: "Barcoder — Generador de Códigos de Barra",
+    description:
+      "Aplicación de escritorio para comercios y kioscos que permite generar e imprimir códigos CODE128, EAN-13 y EAN-8. " +
+      "Incluye vista previa, plantillas de etiquetas, historial, exportación PNG e impresión por lotes.",
+    tags: ["React", "TypeScript", "Vite", "Tauri", "Rust", "JsBarcode", "Canvas"],
+    repoUrl: undefined,
+    imagesFolder: "barcoder",
+  },
+  {
     title: "Glosario Amigo",
     description:
-      "App Android nativa que arranqué para adentrarme en el desarrollo mobile. " +
-      "Glosario colaborativo universitario con navegación académica (institución → carrera → materia), " +
-      "listas de estudio, notas privadas por término y flujo de sugerencias con moderación por roles. " +
-      "Arquitectura offline-first: la UI siempre lee desde Room (SQLite) mientras el Repository " +
-      "sincroniza con Firestore en background vía Coroutines + Flow.",
+      "Proyecto de aprendizaje de desarrollo Android. Glosario colaborativo universitario con navegación por institución, carrera y materia; " +
+      "incluye listas de estudio, notas privadas y sugerencias moderadas por roles. Actualmente se encuentra en desarrollo.",
     tags: ["Kotlin", "Jetpack Compose", "Firebase", "Room", "Hilt", "MVVM"],
     liveUrl: undefined,
     repoUrl: undefined,
@@ -59,11 +58,8 @@ const projects = [
   {
     title: "Dashboard BI — RedCoatic",
     description:
-      "Pipeline de datos y dashboards analíticos para la plataforma educativa RedCoatic. " +
-      "Integré múltiples fuentes (Google Forms, Google Sheets y base de datos MySQL) con Python, " +
-      "realizando limpieza y normalización en Power BI para producir reportes de distribución " +
-      "de estudiantes (sexo, localidad, nivel educativo), análisis por curso con métricas de " +
-      "inscripciones, aprobaciones y deserciones, y seguimiento por categoría de curso.",
+      "Dashboards y reportes para la plataforma educativa RedCoatic. Integré datos de Google Forms, Google Sheets y MySQL con Python " +
+      "para generar indicadores de estudiantes, cursos, inscripciones, aprobaciones y deserciones.",
     tags: ["Power BI", "Python", "MySQL", "Google Sheets API"],
     imagesFolder: undefined,
   },
@@ -92,10 +88,10 @@ const projectsWithImages = projects.map((project) => {
     try {
       const files = fs
         .readdirSync(folderPath)
-        .filter((f) => /\.(png|jpg|jpeg|webp|avif)$/i.test(f))
+        .filter((f : any) => /\.(png|jpg|jpeg|webp|avif)$/i.test(f))
         .sort();
       project.images = files.map(
-        (f) =>
+        (f : any) =>
           `/img_proyects/${project.imagesFolder}/${encodeURIComponent(f)}`
       );
     } catch {
@@ -118,7 +114,7 @@ const projectsWithImagesList = projectsWithImages.filter(
       <p class="section-label">Proyectos</p>
       <h2 class="section-title" id="projects-title">Lo que he construido</h2>
       <p class="projects__subtitle">
-        Selección de proyectos que reflejan mi proceso y habilidades técnicas.
+        Una selección de soluciones web, herramientas y proyectos de datos en los que participé.
       </p>
     </div>
 

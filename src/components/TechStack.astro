@@ -9,36 +9,38 @@ const categories = [
       { name: "JavaScript", color: "green" },
       { name: "HTML5", color: "green" },
       { name: "CSS3", color: "green" },
-      { name: "Tailwind", color: "green" },
+      { name: "Tailwind CSS", color: "green" },
+      { name: "Next.js", color: "purple" },
       { name: "Three.js", color: "purple" },
     ],
   },
   {
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-    name: "Backend",
+    name: "Backend y APIs",
     skills: [
       { name: "Laravel", color: "green" },
       { name: "PHP", color: "green" },
       { name: "Python", color: "green" },
-      { name: "MySQL", color: "green" },
-      { name: "PostgreSQL", color: "green" },
+      { name: "Node.js", color: "green" },
+      { name: "Fastify", color: "purple" },
       { name: "Express.js", color: "purple" },
       { name: "Firebase", color: "purple" },
     ],
   },
   {
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
-    name: "BI & Data",
+    name: "Datos y BI",
     skills: [
       { name: "Power BI", color: "green" },
       { name: "Data Studio", color: "green" },
       { name: "SQL", color: "green" },
-      { name: "Pandas", color: "purple" },
+      { name: "MySQL", color: "green" },
+      { name: "PostgreSQL", color: "green" },
     ],
   },
   {
     icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>`,
-    name: "Workflow",
+    name: "Herramientas de trabajo",
     skills: [
       { name: "Git", color: "green" },
       { name: "GitHub", color: "green" },
@@ -54,8 +56,9 @@ const categories = [
 <section class="section" id="skills" aria-labelledby="stack-title">
   <div class="container">
     <div class="stack__header fade-in">
-      <p class="section-label">Herramientas</p>
+      <p class="section-label">Stack</p>
       <h2 class="section-title" id="stack-title">Tecnologías y Herramientas</h2>
+      <p class="stack__subtitle">Tecnologías utilizadas en experiencia profesional y proyectos.</p>
     </div>
 
     <div class="stack__grid" role="list">
@@ -84,6 +87,12 @@ const categories = [
     margin-bottom: 48px;
   }
   .stack__header .section-label { margin-bottom: 8px; }
+  .stack__header .section-title { margin-bottom: 12px; }
+  .stack__subtitle {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 
   .stack__grid {
     display: grid;
