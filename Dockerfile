@@ -1,10 +1,10 @@
 # Stage 1: Build
-FROM oven/bun:1 AS builder
+FROM oven/bun:1.3.9 AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN bun install --frozen-lockfile --production
+COPY package.json ./
+RUN bun install
 
 COPY . .
 RUN bun run build
